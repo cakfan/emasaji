@@ -1,0 +1,5 @@
+# Landing lama -> domain resmi.
+# Dipakai bila di-host di Cloudflare Pages / Netlify (301 server-side).
+# GitHub Pages mengabaikan file ini; meta refresh + canonical di index.html
+# tetap mengalihkan pengunjung dan mengonsolidasikan sinyal SEO.
+/*  https://emasaji.id/  301!
