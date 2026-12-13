@@ -1,74 +1,49 @@
-# EmasAji — Landing Page
+# EmasAji — Landing lama (redirect)
 
-Landing page untuk **EmasAji Kursus Mengemudi & Biro Jasa** di Jember, Jawa Timur.
+> **Status: arsip.** Repo ini tidak lagi menampilkan konten. Semua traffic dari
+> `cakfan.my.id/emasaji/` dan `cakfan.github.io/emasaji/` dialihkan ke
+> **https://emasaji.id/**.
 
-Built with [Astro](https://astro.build/) · Deployed to [GitHub Pages](https://cakfan.github.io/emasaji/)
+Landing lama EmasAji Kursus Mengemudi & Biro Jasa di Jember. Sekarang hanya
+berfungsi sebagai stub redirect ke domain resmi.
 
-## Tech Stack
+## Kenapa diubah
+
+Halaman lama masih live dan bertahan di posisi atas SERP dengan:
+
+- konten duplikat terhadap landing baru;
+- canonical ke `cakfan.github.io/emasaji`, bukan domain resmi;
+- klaim yang tidak ada di data resmi (98% lulus, rating 4.9, NPSN, "Korlantas")
+  — sengaja tidak dipakai di landing baru.
+
+Kombinasi itu memecah sinyal SEO dan membuat keyword "terjaga" oleh domain lama.
+
+Perbaikan yang diterapkan:
+
+- `src/pages/index.astro` — stub redirect tanpa konten bisnis, dengan canonical,
+  meta refresh, dan JS pengalih ke `https://emasaji.id/`.
+- `src/layouts/Layout.astro` — canonical, OG, Twitter, dan structured data ikut
+  ke domain baru (berjaga-jaga bila layout ini dipakai lagi).
+- `public/_redirects` — aturan 301 untuk host yang mendukung (Cloudflare Pages /
+  Netlify). GitHub Pages mengabaikannya.
+
+Untuk redirect 301 tingkat CDN, tambahkan **Bulk Redirect** / **Page Rule** di
+Cloudflare untuk `cakfan.my.id/emasaji/*` dan `cakfan.github.io/emasaji/*`
+→ `https://emasaji.id/` (301). Verifikasi dengan `curl -I` lalu ajukan *Change
+of Address* di Google Search Console.
+
+## Tech stack
 
 - **Framework**: Astro 7.x (static output)
-- **Fonts**: Clash Display + General Sans via [Fontshare](https://fontshare.com)
-- **Deployment**: GitHub Pages (`gh-pages` branch)
+- **Deployment**: GitHub Pages (`docs/` / branch `gh-pages`)
 
-## Getting Started
+## Perintah
 
-```bash
-npm install
-npm run dev
-```
+| Perintah         | Fungsi                        |
+| ---------------- | ----------------------------- |
+| `npm run dev`    | Jalankan server dev           |
+| `npm run build`  | Build ke `docs/`              |
+| `npm run preview`| Preview hasil build           |
 
-Open `http://localhost:4321` in your browser.
-
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Build to `docs/` |
-| `npm run preview` | Preview production build |
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── Header.astro      # Sticky navbar + hamburger menu
-│   ├── Hero.astro         # Hero section with speedometer gauge
-│   ├── TrustBar.astro     # Trust indicators bar
-│   ├── Services.astro     # Service cards
-│   ├── WhyUs.astro        # Why choose us section
-│   ├── Testimonials.astro # Student testimonials
-│   ├── Pricing.astro      # Pricing cards
-│   ├── Location.astro     # Google Maps embed + contact info
-│   ├── FAQ.astro          # Accordion FAQ
-│   └── Footer.astro       # Site footer
-├── layouts/
-│   └── Layout.astro       # Base HTML layout + SEO meta
-├── pages/
-│   └── index.astro        # Homepage
-├── data/
-│   └── site.json          # All content & business data
-└── styles/
-    └── global.css         # Design tokens + base styles
-```
-
-## Key Features
-
-- Speedometer gauge animation (5-gear shift)
-- Scroll-reveal animations with `IntersectionObserver`
-- Responsive mobile nav with hamburger menu
-- WhatsApp click-to-chat CTAs
-- Google Maps embed with business info
-- SEO optimized (LD+JSON structured data, Open Graph, Twitter Card)
-- Accessible (skip-link, ARIA labels, `prefers-reduced-motion` support)
-
-## Deployment
-
-Build output goes to `docs/`. The `gh-pages` branch contains only the production build with `.nojekyll`.
-
-```bash
-npm run build
-# Copy docs/* to gh-pages branch, commit, push
-```
-
-
+Build menghasilkan `docs/index.html` berupa stub redirect. Jangan
+mengembalikan konten lama ke halaman ini.

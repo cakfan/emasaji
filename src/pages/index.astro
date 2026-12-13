@@ -1,30 +1,40 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import TrustBar from '../components/TrustBar.astro';
-import Services from '../components/Services.astro';
-// import RouteMap from '../components/RouteMap.astro'; // archived
-import WhyUs from '../components/WhyUs.astro';
-import Testimonials from '../components/Testimonials.astro';
-import Pricing from '../components/Pricing.astro';
-import Location from '../components/Location.astro';
-import FAQ from '../components/FAQ.astro';
-// import CTAFinal from '../components/CTAFinal.astro'; // archived
-import Footer from '../components/Footer.astro';
+/**
+ * Stub redirect untuk landing lama.
+ *
+ * cakfan.my.id/emasaji/ dan cakfan.github.io/emasaji/ tidak lagi menampilkan
+ * konten. Halaman sengaja dibuat kosong dari klaim bisnis — versi lama memuat
+ * angka/klaim (98% lulus, rating 4.9, NPSN, "Korlantas") yang tidak ada di
+ * data resmi dan menduplikasi landing baru di https://emasaji.id/.
+ *
+ * canonical + meta refresh + JS semua mengarah ke domain resmi supaya sinyal
+ * SEO terkonsolidasi di domain baru, bukan "dijaga" oleh halaman lama.
+ */
+const TARGET_URL = "https://emasaji.id/";
 ---
 
-<Layout>
-  <Header />
-  <main id="main">
-    <Hero />
-    <TrustBar />
-    <Services />
-    <WhyUs />
-    <Testimonials />
-    <Pricing />
-    <Location />
-    <FAQ />
-  </main>
-  <Footer />
-</Layout>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EmasAji — Situs telah pindah ke emasaji.id</title>
+    <meta
+      name="description"
+      content="EmasAji telah pindah ke alamat resmi emasaji.id. Halaman ini mengalihkan pengunjung ke situs baru."
+    />
+    <link rel="canonical" href={TARGET_URL} />
+    <meta http-equiv="refresh" content={`0; url=${TARGET_URL}`} />
+    <script is:inline define:vars={{ target: TARGET_URL }}>
+      window.location.replace(target);
+    </script>
+  </head>
+  <body>
+    <main id="main">
+      <p>
+        Situs EmasAji telah pindah ke <a href={TARGET_URL}>emasaji.id</a>. Anda
+        akan dialihkan otomatis. Jika tidak, silakan klik tautan tersebut.
+      </p>
+    </main>
+  </body>
+</html>
